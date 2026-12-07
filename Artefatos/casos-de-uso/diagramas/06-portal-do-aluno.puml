@@ -10,7 +10,7 @@ actor "Gateway de Pagamento\n(Asaas)" as ASAAS <<sistema externo>>
 rectangle "Eduka — Portal do aluno" {
   usecase "UC22\nVisualizar Meu Perfil" as UC22
   usecase "UC36\nSolicitar Correção\nde Dados" as UC36
-  usecase "UC24\nConsultar Disciplinas\ne Turmas" as UC24 <<parcial>>
+  usecase "UC24\nConsultar Disciplinas\ne Turmas" as UC24
   usecase "UC23\nConsultar Boletim\nAcadêmico" as UC23
   usecase "Consultar Faltas\ne Frequência" as UC23F
   usecase "Filtrar por Ano\nLetivo e Bimestre" as UC23B
@@ -41,6 +41,6 @@ UC26 <|-- UC26B
 UC26B <.. UC26D : <<extend>>
 UC26 --> ASAAS
 
-note "O boletim mostra pontos por ano letivo e por bimestre e alerta\nquando as faltas passam de 25%. O Início do aluno está no UC16\n(diagrama 02). UC24 segue parcial: mostrar todas as turmas\ne disciplinas é da Sprint 5 (S5-12)." as N1
+note "O boletim mostra pontos por ano letivo e por bimestre e alerta\nquando as faltas passam de 25%. O Início do aluno está no UC16\n(diagrama 02). UC24 mostra todas as turmas do\naluno, com as disciplinas e os professores (S5-12)." as N1
 
 @enduml

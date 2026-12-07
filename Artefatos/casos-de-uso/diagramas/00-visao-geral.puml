@@ -1,6 +1,6 @@
 @startuml 00-visao-geral
 !include _estilo.puml
-title Eduka — Diagrama de Casos de Uso (visão geral, Sprint 5)
+title Eduka — Diagrama de Casos de Uso (visão geral, revisão de 07/12/2026)
 
 left to right direction
 
@@ -39,7 +39,7 @@ rectangle "Gestão acadêmica" {
   usecase "UC08 Realizar Matrícula\nde Aluno" as UC08
   usecase "UC05 Gerenciar Alunos" as UC05
   usecase "UC29 Gerenciar Responsáveis" as UC29
-  usecase "UC06 Gerenciar Professores" as UC06 <<parcial>>
+  usecase "UC06 Gerenciar Professores" as UC06
   usecase "UC18 Alocar Professor em\nTurmas e Disciplinas" as UC18
   usecase "UC39 Exportar e Anonimizar\nDados Pessoais" as UC39
 }
@@ -49,7 +49,7 @@ rectangle "Gestão financeira" {
   usecase "UC11 Consultar e Filtrar\nCobranças" as UC11
   usecase "UC40 Avaliar Risco\nde Atraso" as UC40
   usecase "UC12 Registrar Pagamento\nManual" as UC12
-  usecase "UC14 Gerenciar Despesas" as UC14 <<parcial>>
+  usecase "UC14 Gerenciar Despesas" as UC14
   usecase "UC15 Consultar Relatórios\nFinanceiros" as UC15
   usecase "UC13 Consultar Histórico\nFinanceiro do Aluno" as UC13
 }
@@ -59,7 +59,7 @@ rectangle "Portal do aluno" {
   usecase "UC22 Visualizar Meu Perfil" as UC22
   usecase "UC36 Solicitar Correção\nde Dados" as UC36
   usecase "UC23 Consultar Boletim\nAcadêmico" as UC23
-  usecase "UC24 Consultar Disciplinas\ne Turmas" as UC24 <<parcial>>
+  usecase "UC24 Consultar Disciplinas\ne Turmas" as UC24
   usecase "UC25 Consultar Agenda de\nProvas e Tarefas" as UC25
 }
 
@@ -68,7 +68,7 @@ rectangle "Portal do professor" {
   usecase "UC20 Cadastrar Avaliações" as UC20
   usecase "UC21 Lançar Notas dos Alunos" as UC21
   usecase "UC35 Registrar Aula\ne Chamada" as UC35
-  usecase "UC42 Visualizar Perfil\ndo Professor" as UC42 <<planejado>>
+  usecase "UC42 Visualizar Perfil\ndo Professor" as UC42
 }
 
 rectangle "Acesso" {
@@ -134,6 +134,6 @@ TEMPO --> UC41
 TEMPO --> UC32
 UC32 --> BREVO
 
-note "Visão resumida, agrupada por quem usa. Elipse amarela: parcial.\nElipse cinza tracejada: planejada para a Sprint 5.\nO MASTER herda da SECRETARIA e do FINANCEIRO. Usuário da escola\nreúne MASTER, SECRETARIA, FINANCEIRO, PROFESSOR e ALUNO.\nInclude, extend e atores secundários estão nos diagramas 01 a 07." as N1
+note "Visão resumida, agrupada por quem usa.\nTodos os casos de uso estão completos (revisão de 07/12/2026).\nO MASTER herda da SECRETARIA e do FINANCEIRO. Usuário da escola\nreúne MASTER, SECRETARIA, FINANCEIRO, PROFESSOR e ALUNO.\nInclude, extend e atores secundários estão nos diagramas 01 a 07." as N1
 
 @enduml

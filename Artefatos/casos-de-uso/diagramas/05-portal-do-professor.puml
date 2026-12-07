@@ -17,7 +17,7 @@ rectangle "Eduka — Portal do professor" {
   usecase "UC35\nRegistrar Aula\ne Chamada" as UC35
   usecase "Consultar Histórico\nde Aulas" as UC35H
   usecase "Editar ou\nExcluir Aula" as UC35A
-  usecase "UC42\nVisualizar Perfil\ndo Professor" as UC42 <<planejado>>
+  usecase "UC42\nVisualizar Perfil\ndo Professor" as UC42
 }
 
 PROFESSOR --> UC19
@@ -33,6 +33,6 @@ UC21 <.. UC21A : <<extend>>
 UC35 <.. UC35H : <<extend>>
 UC35H <.. UC35A : <<extend>>
 
-note "Pré-condição (descrita em UC19 a UC21 e UC35): o professor só acessa\nturmas e disciplinas alocadas a ele pela secretaria (UC18).\nO lançamento de notas depende de uma avaliação (UC20).\nA chamada lista só os alunos matriculados na data da aula.\nUC42 (Sprint 5, S5-13): tela Meu perfil, hoje marcada como Em breve no menu." as N1
+note "Pré-condição (descrita em UC19 a UC21 e UC35): o professor só acessa\nturmas e disciplinas alocadas a ele pela secretaria (UC18).\nO lançamento de notas depende de uma avaliação (UC20).\nA chamada lista só os alunos matriculados na data da aula.\nUC42: tela Meu perfil, com os dados e as turmas do professor (S5-13)." as N1
 
 @enduml
