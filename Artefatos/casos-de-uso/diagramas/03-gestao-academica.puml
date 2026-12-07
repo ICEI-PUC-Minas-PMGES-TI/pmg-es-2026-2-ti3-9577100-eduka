@@ -21,7 +21,7 @@ rectangle "Eduka — Gestão acadêmica" {
   usecase "UC29\nGerenciar Responsáveis" as UC29
   usecase "Criar Acesso Inicial\n(login e senha provisória)" as ACESSO
   usecase "Reenviar Acesso" as REENVIO
-  usecase "UC06\nGerenciar Professores" as UC06 <<parcial>>
+  usecase "UC06\nGerenciar Professores" as UC06
   usecase "Inativar ou\nReativar Professor" as INATIVAR
   usecase "Excluir Professor" as EXCLUIR
   usecase "UC18\nAlocar Professor em\nTurmas e Disciplinas" as UC18
@@ -53,6 +53,6 @@ UC06 <.. EXCLUIR : <<extend>>
 
 ACESSO --> BREVO
 
-note "O MASTER herda da SECRETARIA: usa todas as telas acadêmicas\ne só ele anonimiza dados pessoais (UC39).\nSprint 5: inativar e reativar aluno (S5-09) e anonimização automática\ndo aluno inativo há 5 anos (S5-18, diagrama 07).\nUC06 segue parcial: reenviar o acesso do professor só pela API\n(tela planejada na Sprint 5, S5-10).\nUC18 também é feito ao editar o professor; UC29, no cadastro do aluno\n(o FINANCEIRO consulta responsáveis só pela API)." as N1
+note "O MASTER herda da SECRETARIA: usa todas as telas acadêmicas\ne só ele anonimiza dados pessoais (UC39).\nSprint 5: inativar e reativar aluno (S5-09) e anonimização automática\ndo aluno inativo há 5 anos (S5-18, diagrama 07).\nUC06: o acesso do professor é reenviado pela tela Professores (S5-10).\nUC18 também é feito ao editar o professor; UC29, no cadastro do aluno\n(o FINANCEIRO consulta responsáveis só pela API)." as N1
 
 @enduml

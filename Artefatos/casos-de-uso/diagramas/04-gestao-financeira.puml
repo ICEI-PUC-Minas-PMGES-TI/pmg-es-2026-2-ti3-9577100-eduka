@@ -20,9 +20,9 @@ rectangle "Eduka — Gestão financeira" {
   usecase "Cancelar Cobrança" as UC09B
   usecase "UC12\nRegistrar Pagamento\nManual" as UC12
   usecase "UC32\nEnviar Notificações\npor E-mail" as UC32
-  usecase "UC14\nGerenciar Despesas" as UC14 <<parcial>>
+  usecase "UC14\nGerenciar Despesas" as UC14
   usecase "Cancelar Despesa e\nGerenciar Categorias" as UC14A
-  usecase "Editar Despesa" as UC14B <<parcial>>
+  usecase "Editar Despesa" as UC14B
   usecase "UC15\nConsultar Relatórios\nFinanceiros" as UC15
   usecase "Exportar em CSV\nou Planilha" as UC15A
   usecase "UC33\nAtivar Recebimento\nOnline" as UC33
@@ -59,6 +59,6 @@ UC12 --> ASAAS
 UC33A --> ASAAS
 UC32 --> BREVO
 
-note "O MASTER herda do FINANCEIRO: usa todas as telas\nfinanceiras e, só ele, ativa o recebimento online.\nEditar Despesa existe só na API; a tela é da Sprint 5 (S5-07)." as N1
+note "O MASTER herda do FINANCEIRO: usa todas as telas\nfinanceiras e, só ele, ativa o recebimento online.\nEditar Despesa é feito na tela Despesas, e a despesa\ntem responsável (S5-07, S5-08)." as N1
 
 @enduml
