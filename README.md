@@ -6,7 +6,7 @@ O Eduka junta numa só ferramenta o que a escola costuma controlar em planilhas 
 
 🌐 **Aplicação no ar:** https://edukasystem.onrender.com
 
-📄 Requisitos: [`Artefatos/visão-requisitos/`](Artefatos/visão-requisitos/) · 🎬 [Vídeo de apresentação](Artefatos/video/) · 📊 [Slides](Artefatos/apresentacao/)
+📄 Requisitos: [`Artefatos/visão-requisitos/`](Artefatos/visão-requisitos/) · 🎬 [Vídeo de apresentação](Divulgacao/Video/) · 📊 [Slides](Divulgacao/Apresentacao/)
 
 ## Equipe
 
@@ -49,7 +49,8 @@ Os pagamentos passam pelo [Asaas](https://www.asaas.com/) (ambiente Sandbox): ca
 ## Estrutura do repositório
 
 ```
-Artefatos/   documentação: requisitos, casos de uso, arquitetura, DER, apresentação e vídeo
+Artefatos/   documentação: requisitos, casos de uso, arquitetura e DER
+Divulgacao/  vídeo e slides da apresentação final
 Codigo/
   backend/   API REST em Spring Boot
   frontend/  aplicação React, organizada por perfil em src/roles/
