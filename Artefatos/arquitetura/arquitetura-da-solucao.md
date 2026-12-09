@@ -51,19 +51,23 @@ flowchart TB
     AL --> EDUKA
 
     EDUKA -->|"código do login e<br/>acesso inicial (API HTTP)"| BREVO["<b>Brevo</b><br/>E-mail transacional"]
-    EDUKA -.->|"<i>planejado</i>: emissão de boletos<br/>e confirmação de pagamentos"| GATE["<b>Gateway de pagamento</b><br/><i>planejado</i>"]
+    EDUKA -->|"cobranças por PIX e boleto,<br/>contas das escolas (API HTTP)"| GATE["<b>Asaas</b><br/>Gateway de pagamento"]
+    GATE -->|"webhook: pagamento<br/>confirmado, estorno"| EDUKA
 
     style EDUKA fill:#1f6feb,stroke:#0d3d8f,color:#fff
     style BREVO fill:#2da44e,stroke:#116329,color:#fff
-    style GATE fill:#eee,stroke:#999,color:#555,stroke-dasharray: 5 5
+    style GATE fill:#2da44e,stroke:#116329,color:#fff
     style atores fill:none,stroke:none
 ```
 
-A única integração externa em funcionamento é o envio de e-mail pelo **Brevo**: o código de 6
-dígitos da verificação em duas etapas do login e o acesso inicial de quem a escola cadastra. O
-backend fala com ele por trás da interface `EmailSender`; sem `BREVO_API_KEY` (o padrão em dev),
-o `LogEmailSender` só escreve o e-mail no log. O gateway de pagamento aparece acima como ponto de
-extensão do módulo financeiro, que ainda não foi implementado.
+São duas integrações externas. O **Brevo** envia os e-mails: o código de 6 dígitos da verificação
+em duas etapas do login, o acesso inicial de quem a escola cadastra e as notificações de cobrança.
+O backend fala com ele por trás da interface `EmailSender`; sem `BREVO_API_KEY` (o padrão em dev),
+o `LogEmailSender` só escreve o e-mail no log. O **Asaas** é o gateway de pagamento: cria a conta
+de recebimento de cada escola, emite as cobranças por PIX e boleto e avisa o Eduka pelo webhook
+`/webhooks/asaas` quando um pagamento é confirmado ou estornado. O backend fala com ele por trás
+da interface `PaymentProvider`, e duas rotinas reprocessam avisos e reconciliam o que o webhook
+não resolveu (ver a superfície da API, na seção 4).
 
 ---
 
@@ -227,6 +231,9 @@ todas.
 | `POST` | `/login` (com a verificação ligada, devolve só a `verificacao` pendente) | público |
 | `POST` | `/login/codigo` (confere o código de 6 dígitos e devolve os tokens) | público |
 | `POST` | `/login/codigo/reenvio` (troca o código; 429 se pedir cedo demais ou passar do limite de envios) | público |
+| `POST` | `/login/renovacao` (troca o refresh token por um novo par de tokens antes de o access vencer; 401 `SESSAO_EXPIRADA` se o refresh venceu ou foi invalidado) | público (refresh token) |
+| `POST` | `/senha/recuperacao` (envia por e-mail um código para redefinir a senha) | público |
+| `POST` | `/senha/redefinicao` (define a senha nova com o código recebido) | público |
 | `POST` | `/primeiro-acesso` (troca a senha provisória pela definitiva) | público |
 | `GET` | `/privacidade/aviso` (aviso de privacidade em vigor, com versão, resumo e texto completo, e `aceitoEm` do usuário logado; nulo enquanto não aceitou) | qualquer perfil logado |
 | `POST` | `/privacidade/aceite` (grava o aceite da versão em vigor com a data; repetir devolve o mesmo; 400 se a versão enviada não é a em vigor) | qualquer perfil logado |
@@ -660,7 +667,7 @@ O schema é versionado por migrações Flyway, aplicadas na subida do backend
 
 | RNF | Como a arquitetura atende |
 |---|---|
-| Autenticação | JWT HS256 com verificação em duas etapas por e-mail; rotas protegidas por padrão, só `/health`, `/login`, `/login/codigo`, `/login/codigo/reenvio` e `/primeiro-acesso` são públicas |
+| Autenticação | JWT HS256 com verificação em duas etapas por e-mail; rotas protegidas por padrão, só `/health`, `/login`, `/login/codigo`, `/login/codigo/reenvio`, `/login/renovacao`, `/senha/recuperacao`, `/senha/redefinicao`, `/primeiro-acesso` e o webhook `/webhooks/asaas` (que exige o token do webhook) são públicas |
 | Autorização por perfil | `@PreAuthorize` sobre `ROLE_*` derivado do claim de perfil |
 | Isolamento entre escolas | `IsolamentoEscola` nos services e `@TenantId` no Hibernate; escola vem do token |
 | Confidencialidade de senha | BCrypt custo 12; a coluna `senha_hash` nunca recebe texto puro |
@@ -678,13 +685,9 @@ O schema é versionado por migrações Flyway, aplicadas na subida do backend
   para HTTPS ainda não estão configurados.
 * **TLS no banco.** `DB_SSLMODE` está preparado como parâmetro, mas o padrão é `disable`;
   o alvo em produção é `verify-full`.
-* **Refresh token.** O backend emite e sabe validar refresh tokens, mas ainda não há endpoint
-  HTTP de renovação. Quando o access token expira, o usuário precisa fazer login de novo.
-* **Tela do registro de atividades.** O `LOG_AUDITORIA` já tem consulta paginada
-  (`GET /auditoria/pagina`, só `MASTER`), mas ainda não há tela (IU28, issue #303). Toda operação
+* **Auditoria de operações novas.** O registro de atividades tem consulta paginada
+  (`GET /auditoria/pagina`, só `MASTER`) e tela (`/master/atividades`, IU28). Toda operação
   financeira nova deve chamar `AuditoriaService.registrar` em criar, editar, cancelar e estornar.
-* **Gestão de usuários pelo master.** A API de `/usuarios/secretarias` está pronta, mas o
-  `MASTER` ainda não tem tela para cadastrar e inativar a secretaria.
 * **`@TenantId` nas demais entidades.** As entidades de negócio têm o filtro automático do
   Hibernate: as acadêmicas (`Aluno`, `Responsavel`, `Professor`, `AlocacaoProfessor`, `HorarioTurma`,
   `MatriculaTurma`, `Avaliacao`, `Nota`, `Aula`, `Frequencia`, `SolicitacaoCorrecao`) e as

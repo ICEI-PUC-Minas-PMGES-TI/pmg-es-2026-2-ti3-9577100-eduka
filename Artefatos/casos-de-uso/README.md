@@ -1,6 +1,6 @@
 # Casos de Uso do Eduka
 
-Diagramas UML e descrições de cada caso de uso, conferidos com o código da branch `developer` (commit `39de40a`) em 17/11/2026 e atualizados com o planejamento da Sprint 5 (GitHub Projects, *Eduka - Project Development*).
+Diagramas UML e descrições de cada caso de uso, conferidos com o código em 07/12/2026 (commit `3d9812a`). A revisão anterior, de 17/11/2026 (commit `39de40a`), seguia o planejamento da Sprint 5 (GitHub Projects, *Eduka - Project Development*).
 
 | Conteúdo | Arquivo |
 |---|---|
@@ -8,7 +8,7 @@ Diagramas UML e descrições de cada caso de uso, conferidos com o código da br
 | Diagramas (imagem) | [diagramas/png/](diagramas/png/) |
 | Diagramas (fonte PlantUML) | [diagramas/](diagramas/) |
 
-São 40 casos de uso: 35 completos, 4 parciais e 1 planejado.
+São 40 casos de uso, todos completos.
 
 > As imagens incorporadas no descritivo (DOCX/PDF) ainda são as da Sprint 4. Até ele ser atualizado, vale este README e os diagramas.
 
@@ -19,6 +19,8 @@ São 40 casos de uso: 35 completos, 4 parciais e 1 planejado.
 - *Completo*: o fluxo está disponível ao ator pela interface, ou por integração e rotina no caso de UC30 a UC32 e UC41.
 - *Parcial*: parte do comportamento previsto não existe ou só está disponível pela API.
 - *Planejado*: está no planejamento da Sprint 5 e ainda não existe no código.
+
+Desde a revisão de 07/12/2026 nenhum caso de uso está parcial ou planejado.
 
 A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com ✓ já foram entregues.
 
@@ -47,7 +49,7 @@ A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com 
 |---|---|---|---|---|---|---|
 | UC05 | Gerenciar Alunos | SECRETARIA, MASTER | RF08 | Completo | `/secretaria/alunos`, `/master/alunos` | S5-09 ✓ |
 | UC29 | Gerenciar Responsáveis | SECRETARIA, MASTER | RF08, RF12 | Completo | No cadastro do aluno | — |
-| UC06 | Gerenciar Professores | SECRETARIA, MASTER | RF09 | Parcial | `/secretaria/professores`, `/master/professores` | S5-10 |
+| UC06 | Gerenciar Professores | SECRETARIA, MASTER | RF09 | Completo | `/secretaria/professores`, `/master/professores` (reenviar acesso no menu "⋯") | S5-10 ✓ |
 | UC07 | Gerenciar Estrutura Acadêmica | SECRETARIA, MASTER | RF10 | Completo | `/secretaria/academico`, `/master/academico` | S5-31 |
 | UC18 | Alocar Professor em Turmas e Disciplinas | SECRETARIA, MASTER | RF09, RF10 | Completo | `/secretaria/academico/alocacoes` e edição do professor | — |
 | UC34 | Montar Horário das Turmas | SECRETARIA, MASTER | RF10 | Completo | `/secretaria/academico/alocacoes` (IU26) | — |
@@ -62,7 +64,7 @@ A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com 
 | UC11 | Consultar e Filtrar Cobranças | FINANCEIRO, MASTER | RF14 | Completo | `/financeiro/cobrancas`, `/master/cobrancas` (nome, situação, aluno, período letivo e vencimento) | S5-06 ✓ |
 | UC12 | Registrar Pagamento Manual | FINANCEIRO, MASTER | RF16 | Completo | `/financeiro/cobrancas`, `/master/cobrancas` (valor, dia e forma) | S5-05 ✓ |
 | UC13 | Consultar Histórico Financeiro do Aluno | ALUNO, FINANCEIRO, MASTER | RF17, RF25 | Completo | `/aluno/pagamentos` e Início do aluno; aba Financeiro em `/financeiro/alunos`, `/master/alunos` | — |
-| UC14 | Gerenciar Despesas | FINANCEIRO, MASTER | RF18 | Parcial | `/financeiro/despesas`, `/master/despesas` | S5-07, S5-08 |
+| UC14 | Gerenciar Despesas | FINANCEIRO, MASTER | RF18 | Completo | `/financeiro/despesas`, `/master/despesas` (lançar, editar, responsável e filtro por data) | S5-07 ✓, S5-08 ✓ |
 | UC15 | Consultar Relatórios Financeiros | FINANCEIRO, MASTER | RF19 | Completo | `/financeiro/relatorios`, `/master/relatorios` (CSV e planilha) | — |
 | UC40 | Avaliar Risco de Atraso | FINANCEIRO, MASTER | — (tarefas IA) | Completo | Cobranças, Início do financeiro e aba Financeiro do aluno | — |
 | UC33 | Ativar Recebimento Online | MASTER | RF16, RNF13 | Completo | `/master/recebimentos` | — |
@@ -75,7 +77,7 @@ A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com 
 | UC20 | Cadastrar Avaliações | PROFESSOR | RF25 | Completo | `/professor/avaliacoes` | — |
 | UC21 | Lançar Notas dos Alunos | PROFESSOR | RF25 | Completo | `/professor/avaliacoes` | — |
 | UC35 | Registrar Aula e Chamada | PROFESSOR | RF25 | Completo | `/professor/chamada` (IU25) | — |
-| UC42 | Visualizar Perfil do Professor | PROFESSOR | RF09, RF25 | Planejado | Meu perfil (hoje "Em breve" no menu) | S5-13 |
+| UC42 | Visualizar Perfil do Professor | PROFESSOR | RF09, RF25 | Completo | `/professor/meu-perfil` | S5-13 ✓ |
 
 ### Portal do aluno ([diagrama](diagramas/png/06-portal-do-aluno.png))
 
@@ -84,7 +86,7 @@ A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com 
 | UC22 | Visualizar Meu Perfil | ALUNO | RF08, RF25 | Completo | `/aluno/meus-dados` | — |
 | UC36 | Solicitar Correção de Dados | ALUNO | RF08, RF25 | Completo | `/aluno/meus-dados`; atendimento no cadastro do aluno | — |
 | UC23 | Consultar Boletim Acadêmico | ALUNO | RF25 | Completo | `/aluno/boletim`, por ano letivo e bimestre | — |
-| UC24 | Consultar Disciplinas e Turmas | ALUNO | RF25 | Parcial | `/aluno/meus-dados` (resumo da turma atual) | S5-12 |
+| UC24 | Consultar Disciplinas e Turmas | ALUNO | RF25 | Completo | `/aluno/meus-dados` (carrossel com todas as turmas, cada uma com as disciplinas e os professores) | S5-12 ✓ |
 | UC25 | Consultar Agenda de Provas e Tarefas | ALUNO | RF25 | Completo | `/aluno/boletim?aba=provas`, com filtro por bimestre | — |
 | UC26 | Pagar Cobrança Online | ALUNO | RF15, RF16, RF17 | Completo | `/aluno/pagamentos` | — |
 
@@ -99,13 +101,24 @@ A coluna **Sprint 5** traz o ID da tarefa no planejamento. Tarefas marcadas com 
 
 A [visão geral](diagramas/png/00-visao-geral.png) reúne todos os casos de uso, agrupados por quem os usa. Os requisitos seguem o Documento de Visão e, para as telas das Sprints 2 a 5, o Documento de Interface de Usuário.
 
-## O que mudou nesta revisão (Sprint 5)
+## O que mudou na revisão de 07/12/2026
+
+As lacunas abertas na revisão de 17/11 foram entregues, e os 40 casos de uso estão completos.
+
+| Caso de uso | Antes | Agora | Entrega |
+|---|---|---|---|
+| UC06 | Parcial | Completo | Reenviar o acesso do professor pela tela Professores, no menu "⋯" (`b827a0e`, S5-10). |
+| UC14 | Parcial | Completo | Editar despesa pela tela Despesas (`8017909`) e responsável da despesa (migração V56), S5-07 e S5-08. |
+| UC24 | Parcial | Completo | Meus dados mostra todas as turmas do aluno, cada uma com as disciplinas e os professores (`104f8b9`, `705babf`), S5-12. |
+| UC42 | Planejado | Completo | Tela Meu perfil do professor, com dados pessoais, dados profissionais e resumo das turmas (`d7e15b5`, `54731bd`), S5-13. |
+
+## O que mudou na revisão de 17/11/2026 (Sprint 5)
 
 ### Caso de uso novo
 
 | ID | Origem |
 |---|---|
-| UC42 Visualizar Perfil do Professor | Tarefa S5-13: tela Meu perfil do professor, hoje marcada como "Em breve" no menu. Planejado. |
+| UC42 Visualizar Perfil do Professor | Tarefa S5-13: tela Meu perfil do professor, na época marcada como "Em breve" no menu. Entregue depois (revisão de 07/12). |
 
 ### Mudanças de situação
 
@@ -130,12 +143,7 @@ A [visão geral](diagramas/png/00-visao-geral.png) reúne todos os casos de uso,
 
 ## Lacunas que continuam abertas
 
-| UC | Situação | Sprint 5 |
-|---|---|---|
-| UC06 | O reenvio do acesso ao professor existe só na API. | S5-10 |
-| UC14 | Editar despesa só na API; a despesa não tem responsável (RF18). | S5-07, S5-08 |
-| UC24 | A tela mostra só o resumo da turma atual. | S5-12 |
-| UC42 | Tela Meu perfil do professor não existe. | S5-13 |
+Nenhuma. As quatro lacunas da revisão de 17/11 (UC06, UC14, UC24 e UC42) foram fechadas; veja a revisão de 07/12/2026 acima.
 
 A tela *Usuários* do Super Admin (S5-14) faz parte do UC02. A tela *Configurações* (S5-15) continua no menu como "Em breve" e aguarda decisão de escopo; por isso não entra nos diagramas.
 
@@ -172,8 +180,8 @@ São requisitos não funcionais ou trabalho interno, sem ator nem objetivo de us
 - **Generalização entre casos de uso:** *Pagar com PIX* especializa UC26.
 - **`<<include>>`:** comportamento que faz parte de toda execução do caso de uso base.
 - **`<<extend>>`:** comportamento opcional ou condicional, derivado de um fluxo alternativo. A seta sempre aponta para o caso de uso base.
-- **Elipse amarela:** implementação parcial.
-- **Elipse cinza tracejada:** planejado para a Sprint 5, ainda não existe no código.
+- **Elipse amarela:** implementação parcial. Nenhum caso de uso usa essa marcação hoje.
+- **Elipse cinza tracejada:** planejado, ainda não existe no código. Nenhum caso de uso usa essa marcação hoje.
 - **Elipse sem `UCxx`:** fluxo alternativo da descrição, destacado para dar legibilidade. Não é um requisito novo.
 - **Disposição:** atores à esquerda, casos de uso base no meio, extensões e incluídos à direita, sistemas externos na borda direita. As linhas seguem nesse sentido e não se cruzam.
 - **Auditoria:** a gravação não aparece como caso de uso, por ser ação interna do sistema. A consulta do registro é o UC37.

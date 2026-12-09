@@ -54,3 +54,5 @@ de um documento, aplique os itens dele e apague-os desta lista.
 * `COBRANCA.TIPO`: `MENSALIDADE`, `MATRICULA`, `MATERIAL` ou `OUTRO` (V40).
 * `PAGAMENTO_COBRANCA.VALOR_ESTORNADO`: soma dos estornos do pagamento (V41).
 * Nova tabela `ESTORNO_COBRANCA`: uma linha por estorno, com valor e data, ligada à cobrança e à escola (V41).
+* `DESPESA.RESPONSAVEL`: quem responde pela despesa, exigido pelo RF18 (V56).
+
