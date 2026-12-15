@@ -16,7 +16,6 @@ Este diretório mantém os artefatos do projeto.
 	* **Kit da marca Eduka**: logo completa (fundo claro e escuro), ícone, favicons, demonstrações de aplicação, tipografia e cor da marca. Ver `README.md` do diretório.
 * `/juridico-institucional`
 	* **AtaAcordo-ComClienteExterno.pdf**: Ata de acordo firmada com o cliente externo.
-	* **PROCURACAO_NIT_PUC_MINAS.pdf**: Procuração do NIT PUC Minas.
 	* **Termo_de_Sigilo_e_Confidencialidade.pdf**: Termo de sigilo e confidencialidade.
 * `/visão-requisitos`
 	* **documento_de_visao.pdf**: Documento de visão do produto.
